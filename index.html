@@ -346,6 +346,37 @@ body.locked #ntf,body.on-sound #ntf,body.on-end #ntf{display:none}
 .mo-lead{margin:0;font:700 24px Gaegu,cursive;color:var(--berry)}
 .mo-strip{width:100%}
 
+/* ---------- dreamy fairytale layer ---------- */
+#fairy{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#dream{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(255,250,236,.38),transparent 70%),radial-gradient(ellipse at 50% 55%,transparent 58%,rgba(120,64,120,.2) 100%);animation:dreamGlow 9s ease-in-out infinite}
+@keyframes dreamGlow{50%{opacity:.7}}
+body.on-sound #dream,body.on-end #dream,body.locked #dream{display:none}
+/* buttons that press themselves after a moment */
+.btn.auto,.cn-btn.auto{position:relative;overflow:hidden;isolation:isolate}
+.btn.auto::after,.cn-btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:100%;width:0;background:rgba(255,200,220,.45);animation:autoFill var(--ad,4s) linear forwards;pointer-events:none;z-index:-1}
+@keyframes autoFill{to{width:100%}}
+/* storybook chapter card */
+#chap{position:fixed;inset:0;z-index:85;display:grid;place-items:center;pointer-events:none;opacity:0;text-align:center;
+ background:radial-gradient(ellipse at 50% 42%,#fff8fb 0%,#fbe3ee 45%,#e9d6f2 100%)}
+#chap[hidden]{display:none}
+#chap.show{animation:chIn .65s ease forwards}
+#chap.out{animation:chOut .8s ease forwards}
+@keyframes chIn{from{opacity:0}to{opacity:1}}
+@keyframes chOut{from{opacity:1}to{opacity:0;transform:scale(1.04)}}
+#chap .ch-bar{position:absolute;left:0;right:0;height:8vh;background:linear-gradient(#3a1630,#2a1024);transform:scaleY(0)}
+#chap .ch-bar.t{top:0;transform-origin:top}#chap .ch-bar.b{bottom:0;transform-origin:bottom}
+#chap.show .ch-bar{animation:chBar .8s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes chBar{to{transform:scaleY(1)}}
+#chap .ch-stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,214,150,.9);animation:chTw 1.8s ease-in-out infinite}
+@keyframes chTw{50%{opacity:.15;transform:scale(.5)}}
+#chap .ch-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
+#chap small{font:italic 600 clamp(14px,3.4vw,18px) "Playfair Display",serif;letter-spacing:.45em;text-transform:uppercase;color:#b98a3a;opacity:0;will-change:transform,opacity;animation:chTxt 1.2s .35s ease forwards}
+#chap b{font:700 clamp(40px,10vw,70px)/1.05 "Dancing Script",cursive;color:#a8325a;text-shadow:0 0 24px rgba(255,180,210,.9),0 2px 0 #fff;opacity:0;will-change:transform,opacity;animation:chTxt 1.4s .6s ease forwards}
+@keyframes chTxt{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#chap .ch-orn{display:block;width:min(260px,60vw);height:14px;background:linear-gradient(90deg,transparent,#d4a64a 30%,#d4a64a 70%,transparent) 0 50%/100% 1.5px no-repeat;position:relative;opacity:0;animation:chTxt 1s .9s ease forwards}
+#chap .ch-orn::after{content:"\2726";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:14px;color:#d4a64a;background:#fbe9f1;padding:0 8px}
+body.chapter-on .scene.on,body.chapter-on .scene.on *,body.chapter-on .scene.on *::before,body.chapter-on .scene.on *::after{animation-play-state:paused!important}
+
 /* ---- the lovers' lock quiz ---- */
 #quiz{position:fixed;inset:0;z-index:66;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(92,20,38,.55),rgba(40,8,18,.82));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow-y:auto}
 #quiz[hidden]{display:none}
@@ -1316,6 +1347,7 @@ const pl=[new Audio(),new Audio()];pl.forEach(a=>{a.loop=true;a.preload='auto'})
 /* the next song in the queue waits, already loading, in the idle player, so it starts right away */
 function preloadIdle(){if(cur!=='soundS')return;const nx=queue()[0],idle=pl[1-act];if(nx==null||nx===playing||bad.has(nx)||!idle.paused||idle._i===nx)return;idle._i=nx;idle.src=SONGS[nx].f;idle.preload='auto';try{idle.load()}catch(e){}}
 let act=0,playing=-1,muted=false,started=false;const bad=new Set();
+function startMusic(){if(started)return;started=true;$('#music').classList.remove('hidden');playSong(MAIN)}
 function ramp(a,to,ms,done){
  const from=a.volume,t0=performance.now();
  (function f(t){const k=Math.min(1,(t-t0)/ms);try{a.volume=from+(to-from)*k}catch(e){}k<1?requestAnimationFrame(f):done&&done()})(t0);
@@ -1405,7 +1437,7 @@ function runPrank(next){
  setTimeout(()=>{document.body.classList.remove('glitching');P.classList.remove('hidden','jk');$('#pkBox').classList.remove('glitchy');
   let k=0;const t=setInterval(()=>{k=Math.min(99,k+Math.ceil(Math.random()*6));$('#pkBar').style.width=k+'%';$('#pkSub').textContent=`deleting all photos of baby... ${k}%`;
    if(k>=99){clearInterval(t);$('#pkMsg').textContent='wait... something went wrong';$('#pkBox').classList.add('glitchy');
-    setTimeout(()=>{P.classList.add('jk');try{a.playbackRate=1;ramp(a,v0||1,800)}catch(e){}confetti(120)},1300)}},90);
+    setTimeout(()=>{P.classList.add('jk');try{a.playbackRate=1;ramp(a,v0||1,800)}catch(e){}confetti(120);autoBtn($('#pkGo'),4500,()=>!P.classList.contains('hidden'))},1300)}},90);
  },900);
  $('#pkGo').onclick=e=>{P.classList.add('hidden');$('#pkBar').style.width='0';$('#pkMsg').textContent='CRITICAL: too much cuteness detected';next()};
 }
@@ -1613,7 +1645,7 @@ function go(id,x,y){
  if(from){from.classList.remove('on');from.classList.add('leaving');if(from.dataset.tr0){from.style.setProperty('--tr',from.dataset.tr0);delete from.dataset.tr0}}
  to.scrollTop=0;to.classList.add('on');cur=id;
  setTimeout(()=>{from&&from.classList.remove('leaving');busy=false},reduce?0:1150);
- if(id==='hb')setTimeout(()=>confetti(150),1250);
+ if(id==='hb'){const cf=()=>document.body.classList.contains('chapter-on')?setTimeout(cf,200):setTimeout(()=>confetti(150),700);setTimeout(cf,1250)}
  if(id==='end')runFinale();
  if(id==='coupS')setTimeout(initFun,250);
  if(id==='gameS')setTimeout(()=>window.gameEnter&&gameEnter(),80);else gameStop();
@@ -1649,7 +1681,7 @@ let LOCKED=Date.now()<OPEN_AT;
  if(LOCKED){tickCd();lockT=setInterval(tickCd,1000)}else{L.style.display='none';L.classList.add('hidden');document.body.classList.remove('locked')}
  /* secret: tap the padlock 5 times to peek early */
  let taps=0,tapT=0;$('#padlock').addEventListener('click',()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;ready()}});
- $('#lockGo').onclick=()=>{L.classList.add('hidden');LOCKED=false;setTimeout(()=>{L.classList.add('off');document.body.classList.remove('locked');window.startType&&window.startType()},760)};
+ $('#lockGo').onclick=()=>{startMusic();L.classList.add('hidden');LOCKED=false;setTimeout(()=>{L.classList.add('off');document.body.classList.remove('locked');window.startType&&window.startType()},760)};
 }
 
 /* opening card */
@@ -1657,12 +1689,13 @@ let LOCKED=Date.now()<OPEN_AT;
  $('#fhs').innerHTML=Array.from({length:16},(_,i)=>`<svg class="fh" viewBox="0 0 100 92" style="left:${(i*6.3+3)%100}%;width:${12+i%4*7}px;--dx:${(i%2?1:-1)*(20+i*4)}px;--rot:${(i%3-1)*40}deg;animation-duration:${9+i%5*2}s;animation-delay:${-i*1.3}s"><use href="#s-heart"/></svg>`).join('');
  const line='some people are hard to put into words.\nso i made you this instead.';
  let i=0;const el=$('#typed');
- let t=0;window.startType=()=>{clearInterval(t);t=setInterval(()=>{i++;el.innerHTML=line.slice(0,i).replace('\n','<br>');if(i>=line.length){clearInterval(t);$('#tapHint').style.opacity='1'}},reduce?0:55)};
+ let t=0;window.startType=()=>{clearInterval(t);t=setInterval(()=>{i++;el.innerHTML=line.slice(0,i).replace('\n','<br>');if(i>=line.length){clearInterval(t);$('#tapHint').style.opacity='1';if(started)setTimeout(()=>begin(),2800)}},reduce?0:55)};
  if(!LOCKED)startType();
+ let begun=false;
  const begin=e=>{
   if(LOCKED)return;
-  if(started)return;started=true;clearInterval(t);el.innerHTML=line.replace('\n','<br>');
-  $('#music').classList.remove('hidden');playSong(MAIN);
+  if(begun)return;begun=true;clearInterval(t);el.innerHTML=line.replace('\n','<br>');
+  startMusic();
   $('#curtain').classList.add('gone');setTimeout(()=>$('#curtain').classList.add('off'),950);
   const hb=$('#hb');hb.dataset.tr0='trZoom';hb.style.setProperty('--tr','trFade');
   go('hb',e&&e.clientX,e&&e.clientY);
@@ -1692,7 +1725,7 @@ function cutCake(fx){
  L.classList.add('hl');R.classList.add('hr');L.style.clipPath=`inset(-80% ${100-p}% 0 -10%)`;R.style.clipPath=`inset(-80% -10% 0 ${p}%)`;L.style.transformOrigin=`${p}% 100%`;R.style.transformOrigin=`${p}% 100%`;
  art.style.visibility='hidden';box.classList.remove('cutting');box.append(L,R);
  requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('sliced')));
- setTimeout(()=>{$('#cakeT').textContent='First piece is yours, baby';$('#cakeS').textContent='happy happy birthday!!';$('#cakeNext').classList.remove('hidden');confetti(140);const r=box.getBoundingClientRect();burst(r.left+r.width*p/100,r.top+r.height*.55,70)},450);
+ setTimeout(()=>{$('#cakeT').textContent='First piece is yours, baby';$('#cakeS').textContent='happy happy birthday!!';$('#cakeNext').classList.remove('hidden');autoBtn($('#cakeNext'),5000,()=>cur==='cake');confetti(140);const r=box.getBoundingClientRect();burst(r.left+r.width*p/100,r.top+r.height*.55,70)},450);
 }
 function resetCut(){cutPhase=false;cutDone=false;const box=$('#cakeBox');box.classList.remove('cutting','sliced');box.querySelectorAll('.half').forEach(n=>n.remove());$('#cakeArt').style.visibility=''}
 {
@@ -1824,7 +1857,7 @@ $('#env').onclick=async e=>{
  const env=$('#env');if(env.classList.contains('open'))return;
  if(!quizDone){openQuiz(()=>env.click());return}
  burst(e.clientX,e.clientY,50);env.classList.add('open');
- await wait(700);env.classList.add('hidden');$('#mailT').classList.add('hidden');$('#fold').classList.add('show');
+ await wait(700);env.classList.add('hidden');$('#mailT').classList.add('hidden');$('#fold').classList.add('show');window.letterAuto&&letterAuto();
 };
 
 /* bouquet */
@@ -1893,7 +1926,7 @@ $('#env').onclick=async e=>{
     <p class="note">no hearts were harmed in the making of this film<br>(okay, maybe mine. a little. in the best way)</p>
     <p class="big">coming soon:<br>chapter 22 \u2665</p></div>`;
    SH.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
-   later(()=>{C.classList.remove('rolling');later(()=>{C.classList.remove('open');ui('done');running=false},1200)},16200);
+   later(()=>{C.classList.remove('rolling');later(()=>{C.classList.remove('open');ui('done');running=false;autoBtn($('#cnBack'),4000,()=>!C.hidden&&!running)},1200)},16200);
   },5400);
  }
  $('#ticketBtn').onclick=e=>{openCinema()};
@@ -2000,6 +2033,85 @@ function resetWish(){const w=$('#wish');w.classList.remove('done');$('#wishCnt')
  };
 }
 
+/* ---------- dreamy fairytale layer ---------- */
+/* a button that presses itself after a moment, with a soft fill showing the wait (he can still tap it sooner) */
+function autoBtn(b,ms,ok){if(!b)return;b.style.setProperty('--ad',ms+'ms');b.classList.remove('auto');void b.offsetWidth;b.classList.add('auto');clearTimeout(b._at);b._at=setTimeout(()=>{b.classList.remove('auto');if(ok()&&b.offsetParent!==null)b.click()},ms);b.addEventListener('click',()=>{clearTimeout(b._at);b.classList.remove('auto')},{once:true})}
+let lastPtr=0;addEventListener('pointerdown',()=>{lastPtr=Date.now()},true);
+window.busyMoment=()=>cutPhase||(cur==='letterS'&&$('#fold').classList.contains('show'))||cur==='cake'||!$('#quiz').hidden||!$('#cinema').hidden||!$('#prank').classList.contains('hidden')||document.body.classList.contains('chapter-on')||Date.now()-lastPtr<3000;
+
+/* the letter scrolls itself gently, at reading pace; any touch hands control back to him */
+{
+ const S=$('#letterS');let raf=0,last=0,acc=0,t0=0;
+ const stop=()=>{cancelAnimationFrame(raf);raf=0;clearTimeout(t0)};
+ const step=t=>{if(cur!=='letterS'){raf=0;return}const dt=Math.min(64,t-last);last=t;acc+=dt*.03;if(acc>=1){const k=Math.floor(acc);acc-=k;S.scrollTop+=k}
+  if(S.scrollTop+S.clientHeight>=S.scrollHeight-2){raf=0;return}raf=requestAnimationFrame(step)};
+ window.letterAuto=()=>{stop();t0=setTimeout(()=>{if(cur!=='letterS')return;last=performance.now();acc=0;raf=requestAnimationFrame(step)},3200)};
+ ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>S.addEventListener(ev,stop,{passive:true}));
+}
+
+/* floating fireflies and a sparkle trail that follows the cursor */
+{
+ const cv=document.createElement('canvas');cv.id='fairy';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+ const dv=document.createElement('div');dv.id='dream';dv.setAttribute('aria-hidden','true');document.body.appendChild(dv);
+ const g=cv.getContext('2d');let W=0,H=0,D=1;
+ const COLS=['255,214,120','255,150,190','255,255,255','190,160,255'];
+ const spr=COLS.map(c=>{const k=document.createElement('canvas');k.width=k.height=48;const x=k.getContext('2d');const gr=x.createRadialGradient(24,24,0,24,24,24);
+  gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.18,`rgba(${c},.9)`);gr.addColorStop(.45,`rgba(${c},.25)`);gr.addColorStop(1,`rgba(${c},0)`);x.fillStyle=gr;x.fillRect(0,0,48,48);return k});
+ const size=()=>{D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D};size();addEventListener('resize',size);
+ const star=(()=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d');x.translate(32,32);
+  x.shadowColor='rgba(255,190,90,.95)';x.shadowBlur=12;x.fillStyle='#ffe7a0';x.strokeStyle='rgba(196,140,40,.85)';x.lineWidth=1.2;
+  x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?5:20;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.stroke();return k})();
+ const bok=['255,182,210','214,196,255','255,226,170'].map(c=>{const k=document.createElement('canvas');k.width=k.height=96;const x=k.getContext('2d');const gr=x.createRadialGradient(48,48,8,48,48,48);
+  gr.addColorStop(0,`rgba(${c},.55)`);gr.addColorStop(.7,`rgba(${c},.32)`);gr.addColorStop(.92,`rgba(${c},.5)`);gr.addColorStop(1,`rgba(${c},0)`);x.fillStyle=gr;x.fillRect(0,0,96,96);return k});
+ const SN=innerWidth<700?7:12,BN=innerWidth<700?5:9;
+ const stars=Array.from({length:SN},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:10+Math.random()*14,ph:Math.random()*6.28,sp:.8+Math.random()*1.4,rot:Math.random()*6.28,vy:3+Math.random()*6}));
+ const boks=Array.from({length:BN},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:40+Math.random()*80,c:(Math.random()*3)|0,vx:(Math.random()-.5)*8,vy:-(3+Math.random()*7),ph:Math.random()*6.28}));
+ const N=innerWidth<700?22:36;
+ const mk=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:1.2+Math.random()*2.4,vy:8+Math.random()*16,sw:10+Math.random()*26,ph:Math.random()*6.28,tw:.6+Math.random()*1.6,c:(Math.random()*4)|0});
+ const fl=Array.from({length:N},()=>mk());const tr=[];
+ let lastT=performance.now(),lastM=0,idle=false;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=performance.now();if(t-lastM<28)return;lastM=t;
+  tr.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*20,vy:10+Math.random()*24,life:1,r:.8+Math.random()*1.6,c:(Math.random()*4)|0});if(tr.length>60)tr.shift()},{passive:true});
+ const CIN=$('#cinema');const quiet=()=>document.body.classList.contains('locked')||cur==='soundS'||cur==='gameS'||!CIN.hidden||document.hidden||busy||!$('#curtain').classList.contains('off')||document.body.classList.contains('chapter-on');
+ function loop(t){
+  const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  if(quiet()){if(!idle){g.clearRect(0,0,cv.width,cv.height);idle=true}requestAnimationFrame(loop);return}idle=false;
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+  for(const b of boks){b.x+=b.vx*dt;b.y+=b.vy*dt;b.ph+=dt*.5;if(b.y<-b.s)Object.assign(b,{y:H+b.s,x:Math.random()*W});if(b.x<-b.s)b.x=W+b.s;if(b.x>W+b.s)b.x=-b.s;
+   g.globalAlpha=.35+.25*Math.sin(b.ph);g.drawImage(bok[b.c],b.x-b.s/2,b.y-b.s/2,b.s,b.s)}
+  for(const q of stars){q.ph+=dt*q.sp;q.y-=q.vy*dt;if(q.y<-30){q.y=H+30;q.x=Math.random()*W}const k=Math.max(0,Math.sin(q.ph));if(k<.02)continue;
+   const z=q.s*(.4+.6*k);g.globalAlpha=k;g.save();g.translate(q.x,q.y);g.rotate(q.rot+q.ph*.2);g.drawImage(star,-z,-z,z*2,z*2);g.restore()}
+  g.globalCompositeOperation='source-over';
+  for(const f of fl){f.y-=f.vy*dt;f.ph+=dt*f.tw;if(f.y<-20)Object.assign(f,mk(H+20));
+   const x=f.x+Math.sin(f.ph*.7)*f.sw,a=.45+.55*(.5+.5*Math.sin(f.ph*2.3)),s=f.r*12;g.globalAlpha=a;g.drawImage(spr[f.c],x-s/2,f.y-s/2,s,s)}
+  for(let k=tr.length-1;k>=0;k--){const q=tr[k];q.life-=dt*1.4;if(q.life<=0){tr.splice(k,1);continue}q.x+=q.vx*dt;q.y+=q.vy*dt;const s=q.r*10*q.life;g.globalAlpha=q.life;g.drawImage(spr[q.c],q.x-s/2,q.y-s/2,s,s)}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  requestAnimationFrame(loop);
+ }
+ requestAnimationFrame(loop);
+}
+
+/* storybook chapters: a dreamy title card before the big moments */
+{
+ const CH={hb:['chapter one','the birthday boy'],cake:['chapter two','a wish upon 21 candles'],choose:['chapter three','gifts from my heart']};
+ const seen=new Set();let on=false;
+ const box=document.createElement('div');box.id='chap';box.hidden=true;box.setAttribute('aria-live','polite');
+ box.innerHTML='<div class="ch-bar t"></div><div class="ch-bar b"></div><div class="ch-stars">'+Array.from({length:14},(_,i)=>`<i style="left:${(i*41+7)%96}%;top:${(i*29+11)%88}%;animation-delay:${-(i%5)*.35}s"></i>`).join('')+'</div><div class="ch-in"><span class="ch-orn"></span><small id="chK"></small><b id="chT"></b><span class="ch-orn"></span></div>';
+ document.body.appendChild(box);
+ const real=go;
+ go=function(id,x,y){
+  if(on)return;
+  if(!CH[id]||seen.has(id)||reduce||id===cur)return real(id,x,y);
+  seen.add(id);on=true;
+  $('#chK').textContent=CH[id][0];$('#chT').textContent=CH[id][1];
+  box.hidden=false;box.classList.remove('out');void box.offsetWidth;box.classList.add('show');
+  document.body.classList.add('chapter-on');
+  const tryGo=()=>{if(busy){setTimeout(tryGo,120);return}real(id,x,y)};setTimeout(tryGo,650);
+  setTimeout(()=>{box.classList.add('out');document.body.classList.remove('chapter-on')},2900);
+  setTimeout(()=>{box.hidden=true;box.classList.remove('show','out');on=false},3700);
+ };
+}
+
 /* hidden heart hunt: one tiny heart on 7 pages */
 {
  const SPOTS=[['hb','right:7%;top:16%'],['cake','left:5%;top:46%'],['ask','right:6%;bottom:12%'],['choose','left:5%;bottom:9%'],['letterS','right:5%;bottom:16%'],['flowersS','left:6%;top:22%'],['boxS','right:5%;top:30%']];
@@ -2041,11 +2153,14 @@ function resetWish(){const w=$('#wish');w.classList.remove('done');$('#wishCnt')
   const i=SPOTS.findIndex(([sid])=>sid===id);
   if(i<0||found.has(i)||hinted.has(id))return;
   const wait=missed>=2?5000:missed===1?9000:20000;
-  ht=setTimeout(()=>{
-   if(cur!==id||found.has(i)||alerts>=3)return;hinted.add(id);alerts++;
+  const fire=()=>{
+   if(cur!==id||found.has(i)||alerts>=3)return;
+   if(window.busyMoment&&busyMoment()){ht=setTimeout(fire,4000);return}
+   hinted.add(id);alerts++;
    if(missed>=1)notify(`you missed ${missed} heart${missed>1?'s':''} already!! \u{1F631}`,`don't miss this one... ${hintOf(SPOTS[i][1])}`,'\u{1F497}');
    else notify('psst... a secret heart is right here \u{1F440}',hintOf(SPOTS[i][1]),'\u{1F4A1}');
-  },wait);
+  };
+  ht=setTimeout(fire,wait);
  };
  $('#secretX').onclick=()=>{$('#secret').hidden=true};
  $('#secret').addEventListener('click',e=>{if(e.target.id==='secret')$('#secret').hidden=true});
