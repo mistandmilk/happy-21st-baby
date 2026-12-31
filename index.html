@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy 21st baby</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E"><title>Happy 21st baby</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta property="og:title" content="Happy 21st, baby">
 <meta property="og:description" content="a little website, made with all my love">
@@ -371,7 +371,7 @@ body.on-sound #dream,body.on-end #dream,body.locked #dream{display:none}
 @keyframes chTw{50%{opacity:.15;transform:scale(.5)}}
 #chap .ch-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
 #chap small{font:italic 600 clamp(14px,3.4vw,18px) "Playfair Display",serif;letter-spacing:.45em;text-transform:uppercase;color:#b98a3a;opacity:0;will-change:transform,opacity;animation:chTxt 1.2s .35s ease forwards}
-#chap b{font:700 clamp(40px,10vw,70px)/1.05 "Dancing Script",cursive;color:#a8325a;text-shadow:0 0 24px rgba(255,180,210,.9),0 2px 0 #fff;opacity:0;will-change:transform,opacity;animation:chTxt 1.4s .6s ease forwards}
+#chap #chT{font:700 clamp(40px,10vw,70px)/1.05 "Dancing Script",cursive;color:#a8325a;text-shadow:0 0 24px rgba(255,180,210,.9),0 2px 0 #fff;opacity:0;will-change:transform,opacity;animation:chTxt 1.4s .6s ease forwards}
 @keyframes chTxt{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 #chap .ch-orn{display:block;width:min(260px,60vw);height:14px;background:linear-gradient(90deg,transparent,#d4a64a 30%,#d4a64a 70%,transparent) 0 50%/100% 1.5px no-repeat;position:relative;opacity:0;animation:chTxt 1s .9s ease forwards}
 #chap .ch-orn::after{content:"\2726";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:14px;color:#d4a64a;background:#fbe9f1;padding:0 8px}
@@ -1031,8 +1031,10 @@ body.locked #curtain .glass{visibility:hidden;animation:none}
 @keyframes popSway{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 7deg))}}
 
 /* ---- disco balloons drifting across the site ---- */
-#discoB{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-body.locked #discoB,body.on-sound #discoB,body.on-game #discoB{display:none}
+#discoB{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#discoB.top{z-index:91}
+body.on-sound #discoB .dbw,body.on-game #discoB .dbw{opacity:.72}
+body.chapter-on #discoB{opacity:0;transition:opacity .4s}
 .dbw{position:absolute;top:0;width:var(--s);animation:dbRise var(--dur) linear forwards;will-change:transform}
 @keyframes dbRise{from{transform:translateY(104vh)}to{transform:translateY(-50vh)}}
 .dbs{animation:dbSway 3.4s ease-in-out infinite alternate;transform-origin:50% 0}
@@ -1100,6 +1102,48 @@ body.locked #discoB,body.on-sound #discoB,body.on-game #discoB{display:none}
  .c3d .gc1{--c:44px;left:26%;bottom:5%}.c3d .gc2{--c:38px;left:auto;right:26%;bottom:6%}.c3d .gc3{display:none}
  .c3d .bn1{display:none}
 }
+
+/* chapter frames in 3D */
+#chap{background:radial-gradient(ellipse at 50% 42%,#fffafd 0%,#fbe0ee 42%,#e6d3f4 78%,#d9c6ef 100%);overflow:hidden}
+#chap .ch-rays{position:absolute;left:50%;top:46%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:0;
+ background:repeating-conic-gradient(from 0deg,rgba(255,226,170,.38) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0 8%,transparent 46%);mask:radial-gradient(circle,#000 0 8%,transparent 46%);animation:chRays 9s linear infinite}
+#chap.show .ch-rays{opacity:1;transition:opacity 1s .2s}
+@keyframes chRays{to{transform:rotate(360deg)}}
+#chap .ch-stage{position:absolute;left:50%;top:46%;width:0;height:0;perspective:1000px;perspective-origin:50% 40%}
+#chap .ch-ring{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(0);animation:chSpin 10s linear infinite}
+@keyframes chSpin{from{transform:rotateX(-10deg) rotateY(0)}to{transform:rotateX(-10deg) rotateY(-360deg)}}
+#chap .ch-it{position:absolute;left:0;top:0;width:var(--iw);height:calc(var(--iw) * 1.18);margin:calc(var(--iw) * -.59) 0 0 calc(var(--iw) * -.5);
+ transform:rotateY(var(--a)) translateZ(var(--R));display:grid;place-items:center;opacity:0}
+#chap.show .ch-it{animation:chItIn .9s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(.25s + var(--k) * .07s)}
+@keyframes chItIn{from{opacity:0;transform:rotateY(var(--a)) translateZ(calc(var(--R) * .2)) scale(.3)}to{opacity:1;transform:rotateY(var(--a)) translateZ(var(--R))}}
+#chap .ch-it.ph{background:#fff;padding:6% 6% 18%;box-shadow:0 10px 22px rgba(120,50,90,.28);border-radius:3px}
+#chap .ch-it.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#chap .ch-it.em{font-size:calc(var(--iw) * .7);line-height:1;filter:drop-shadow(0 8px 10px rgba(120,50,90,.3))}
+#chap .ch-it .db{width:80%}
+#chap .ch-in{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:100%;z-index:3}
+#chap #chT{perspective:700px;opacity:1!important;animation:none!important;color:transparent;text-shadow:none}
+#chap #chT span{display:inline-block;white-space:pre;color:#c2416d;opacity:0;transform-origin:50% 100%;
+ text-shadow:0 1px 0 #f7cfdb,0 2px 0 #eeb5c6,0 3px 0 #e39db1,0 4px 0 #d6869d,0 5px 0 #c97089,0 10px 16px rgba(130,40,80,.35),0 0 26px rgba(255,205,225,.95);
+ animation:chLet .85s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(.75s + var(--i) * .045s)}
+@keyframes chLet{from{opacity:0;transform:rotateX(-95deg) translateY(18px) scale(.8)}to{opacity:1;transform:none}}
+#chap .ch-glow{position:absolute;left:50%;top:46%;width:70vmin;height:34vmin;margin:-17vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,236,246,.7) 40%,transparent 70%);z-index:2;opacity:0}
+#chap.show .ch-glow{animation:chGl 1.2s .5s ease forwards}
+@keyframes chGl{to{opacity:1}}
+#chap .ch-sp{position:absolute;left:50%;top:46%;z-index:4}
+#chap .ch-sp i{position:absolute;left:0;top:0;font-size:var(--s);color:var(--c);text-shadow:0 0 8px rgba(255,200,120,.95);opacity:0;animation:glSp 1.4s cubic-bezier(.2,.8,.3,1) forwards}
+#chap .ch-bl{position:absolute;inset:0;z-index:1;pointer-events:none}
+#chap .ch-bl .dbw{animation-duration:var(--dur)}
+@media(max-width:700px){#chap .ch-stage{top:35%}#chap .ch-glow{top:62%}#chap .ch-in{top:62%}#chap .ch-rays{top:35%}}
+
+.bk-ph.bk-melaw{background:transparent;box-shadow:none;padding:0;aspect-ratio:22/17;width:40cqw;--r:0deg}
+.bk-ph.bk-melaw::before{display:none}
+.bk.v .bk-ph.bk-melaw{width:auto;height:86%;aspect-ratio:22/17;padding:0}
+.bk-mela{width:100%;height:100%;overflow:visible}
+.bk-mela .fw{transform-box:view-box;transform-origin:110px 92px;animation:fwSpin 16s linear infinite}
+@keyframes fwSpin{to{transform:rotate(360deg)}}
+@keyframes bkTw{from{opacity:.3}to{opacity:1}}
+.bk-mela .bulb{animation:bkTw 1.4s ease-in-out infinite alternate}
+.bk-mela .mb{transform-box:fill-box;transform-origin:50% 100%;animation:popSway 2.4s ease-in-out infinite alternate}
 canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in,.thing,.cut span,.trio .pola,.big span{opacity:1!important;transform:none}}
 </style>
@@ -1912,7 +1956,7 @@ function go(id,x,y){
  if(id==='flowersS'&&window.cinemaPreload)cinemaPreload();
  window.huntEnter&&huntEnter(id);
  /* leaving the soundtrack page brings the background songs back */
- document.body.classList.toggle('on-sound',id==='soundS');document.body.classList.toggle('on-game',id==='gameS'||id==='coupS');document.body.classList.toggle('on-end',id==='end');
+ document.body.classList.toggle('on-sound',id==='soundS');setTimeout(()=>window.dbSeed&&dbSeed(),60);document.body.classList.toggle('on-game',id==='gameS'||id==='coupS');document.body.classList.toggle('on-end',id==='end');
  if(id==='soundS'&&BG.includes(playing))bgSaved={i:playing,t:pl[act].currentTime||0};
  else if(from&&from.id==='soundS'){const b=bgSaved;bgSaved=null;if(b&&playing!==b.i)playSong(b.i,b.t);else if(!b&&!BG.includes(playing))playSong(MAIN)}
  else if(id!=='soundS'&&!BG.includes(playing))playSong(MAIN);
@@ -2054,17 +2098,19 @@ $('#yes').onclick=e=>{const r=$('#yes').getBoundingClientRect();burst(e.clientX|
 /* disco balloons drifting up the sides of the site */
 {
  const DB=$('#discoB'),KIND=['rg','sv','ho'],KD={rg:'#a9645f',sv:'#7c8198',ho:'#7f8fd8'};let n=0;
- function spawn(){
+ function spawn(mid){
   const B=document.body.classList;
-  if(reduce||document.hidden||B.contains('locked')||B.contains('on-sound')||B.contains('on-game')||!$('#cinema').hidden)return;
-  const mob=innerWidth<700;if(DB.childElementCount>=(mob?3:5))return;
-  const L=Math.random()<.5,x=L?(mob?-6+Math.random()*9:1+Math.random()*12):(mob?88+Math.random()*9:85+Math.random()*11);
-  const sz=(mob?42+Math.random()*16:66+Math.random()*34)|0,dur=(15+Math.random()*8).toFixed(1),k=KIND[n++%3];
-  const w=document.createElement('div');w.className='dbw';w.style.cssText=`left:${x.toFixed(1)}%;--s:${sz}px;--dur:${dur}s`;
+  DB.classList.toggle('top',B.contains('locked')||!$('#curtain').classList.contains('off'));
+  if(reduce||document.hidden||!$('#cinema').hidden)return;
+  const mob=innerWidth<700,tight=B.contains('on-sound')||B.contains('on-game');if(DB.childElementCount>=(mob?4:7))return;
+  const L=Math.random()<.5,x=tight?(L?(mob?-8+Math.random()*6:-2+Math.random()*6):(mob?92+Math.random()*6:94+Math.random()*5)):L?(mob?-6+Math.random()*9:1+Math.random()*12):(mob?88+Math.random()*9:85+Math.random()*11);
+  const sz=((mob?42+Math.random()*16:66+Math.random()*34)*(tight?.72:1))|0,dur=15+Math.random()*8,k=KIND[n++%3];
+  const w=document.createElement('div');w.className='dbw';w.style.cssText=`left:${x.toFixed(1)}%;--s:${sz}px;--dur:${dur.toFixed(1)}s`+(mid?`;animation-delay:${(-Math.random()*.75*dur).toFixed(1)}s`:'');
   w.innerHTML=`<div class="dbs" style="animation-delay:${(-Math.random()*3).toFixed(1)}s"><div class="db ${k}"><i class="gl"></i><b class="tw">\u2726</b></div><i class="dk" style="--kd:${KD[k]}"></i><svg class="dstr" viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10 0q-7 17 0 33t0 33 0 34" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/></svg></div>`;
   w.addEventListener('animationend',e=>{if(e.target===w)w.remove()});DB.appendChild(w);
  }
- setInterval(spawn,innerWidth<700?5600:3900);setTimeout(spawn,1200);
+ setInterval(()=>spawn(),innerWidth<700?3800:2600);
+ window.dbSeed=()=>{const want=innerWidth<700?3:5;let have=DB.childElementCount;for(let i=have;i<want;i++)spawn(true)};setTimeout(dbSeed,300);
 }
 /* little glints of light */
 $$('.btn').forEach((b,i)=>{if(b.id==='no'||b.id==='yes'||b.closest('#soundS,#gameS,#cinema,#coupS'))return;b.classList.add('gl');b.style.setProperty('--gd',((i*.9)%5).toFixed(1)+'s')});
@@ -2178,7 +2224,7 @@ $('#env').onclick=async e=>{
  const later=(f,ms)=>timers.push(setTimeout(f,ms));
  const stopAll=()=>{timers.forEach(clearTimeout);timers=[]};
  /* photos load in the background when he opens the flowers gift */
- let pre=false;const preload=()=>{if(pre)return;pre=true;['13','03','11','06','04','09','12','08','05','02','10'].forEach(p=>{const i=new Image();i.src=`photos/${p}.jpg`})};
+ let pre=false;const preload=()=>{if(pre)return;pre=true;['06','08','04','03','11','09','13','02','05','10'].forEach(p=>{const i=new Image();i.src=`photos/${p}.jpg`})};
  function card(html,cls=''){const d=document.createElement('div');d.className='cn-card '+cls;d.innerHTML=html;SH.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));return d}
  const clear=()=>{SH.innerHTML=''};
  const fadeOut=(d,ms=900)=>{d.classList.remove('on');setTimeout(()=>d.remove(),ms)};
@@ -2189,16 +2235,16 @@ $('#env').onclick=async e=>{
  const BOOK=[
   {c:'cover',t:'<div class="cv-in"><small>a fairytale</small><b>Baby &amp; Me</b><span>\u2726 \u2665 \u2726</span><i>once upon a mela...</i></div>'},
   {c:'endp',t:'<div class="bk-plate"><small>ex libris</small><b>this storybook belongs to</b><em>Baby \u2665</em></div>'},
-  {p:'13',h:'once upon a time, at a mela...',s:'a girl met her forever headache'},
-  {p:'03',h:"you're always there for me"},
-  {p:'11',h:'I just love your eyes'},
-  {p:'06',h:'you always try to make me feel comfortable'},
-  {p:'04',h:'tu mera bht dhyn rkhta h'},
-  {p:'09',h:'Teri choti choti hrktein'},
-  {p:'12',h:'tune hmesha meri family ko apni family ki trh treat kiaa h'},
-  {p:'08',h:'tune hmesha mjhe sbse upr rkha h'},
-  {p:'05',h:'the way you love'},
-  {p:'02',h:'you are my favourite person and my home',s:'forever and always, baby'},
+  {m:1,h:'Once upon a time, at a mela...',s:'a girl met her forever headache'},
+  {p:'06',h:'Then came the talking stage',s:'endless chats, silly fights, and smiling at the phone at 3am'},
+  {p:'08',h:'Every date became an adventure',s:'and his favourite pillow became her shoulder'},
+  {p:'04',h:'On dandiya nights they twirled till their feet hurt',s:'and laughed louder than the music'},
+  {p:'03',h:'On lazy days they did absolutely nothing',s:'and it was still the best day ever'},
+  {p:'11',h:'On the grandest nights she wore red',s:'and he only had eyes for her'},
+  {p:'09',h:'They lit up every party they walked into',s:'even the neon lights got jealous'},
+  {p:'13',h:'On long drives he drove her crazy',s:'and she secretly loved every minute'},
+  {p:'02',h:'One ordinary day, in a mirror,',s:'she saw her whole world standing right next to her'},
+  {p:'05',h:'He became her favourite person',s:'and her home, forever and always'},
   {p:'10',h:'...and they lived happily ever after',s:'chapter 22: coming soon \u2665',c:'fin'},
   {c:'endp',t:''}
  ];
@@ -2215,13 +2261,14 @@ $('#env').onclick=async e=>{
  function popsFor(i,back){
   const out=back?'left':'right',inn=back?'right':'left';
   const P=(k,c,pos,w,r,pd,top)=>`<div class="bk-pop${top?' top':''}" style="${pos};--w:${w}cqw;--r:${r}deg;--pd:${pd}s">${POPSVG[k](c)}</div>`;
-  if(i===2)return P('castle','',`${out}:3cqw`,13,0,1.1)+P('star','#ffd98a',`${out}:4cqw`,4.5,-10,1.5,1)+P('star','#ffe9b0',`${inn}:7cqw`,3.2,12,1.7,1)+P('cloud','',`${inn}:4cqw`,9,0,1.3);
+  if(i===2)return P('heart','#e48aa2',`${out}:3cqw`,6,-8,1.1)+P('star','#ffd98a',`${out}:4cqw`,4.5,-10,1.5,1)+P('star','#ffe9b0',`${inn}:7cqw`,3.2,12,1.7,1)+P('cloud','',`${inn}:4cqw`,9,0,1.3);
   if(i===12)return P('moon','',`${out}:4cqw`,8,-12,1.1,1)+P('star','#ffd98a',`${inn}:6cqw`,4,10,1.4,1)+P('heart','#e48aa2',`${out}:4cqw`,7,8,1.2)+P('heart','#f7c6d2',`${inn}:5cqw`,5,-10,1.5)+P('flower','#f29bb1',`${out}:12cqw`,5.5,-6,1.7);
   const a=i%2?'flower':'heart',b=i%2?'heart':'flower',c1=PINK[i%5],c2=PINK[(i+2)%5];
   return P(a,c1,`${out}:3.6cqw`,a==='flower'?6:6.5,(i%3-1)*8,1.15)+P(b,c2,`${out}:10cqw`,b==='flower'?4.6:4.4,(i%2?10:-8),1.45)+P('star','#ffd98a',`${out}:4cqw`,3.6,(i%2?-12:12),1.7,1);
  }
  function pageHTML(pg,n){
   if(pg.t!==undefined)return `<div class="pg ${pg.c}">${pg.t}</div>`;
+  if(pg.m)return `<div class="pg mela">${popsFor(n+1,n%2===0)}<div class="bk-ph bk-melaw"><svg class="bk-mela" viewBox="0 0 220 170" aria-hidden="true"><path d="M8 40q51 26 102 4t102 6" fill="none" stroke="#c9a14a" stroke-width="1.2"/><circle class="bulb" cx="8" cy="44" r="3" fill="#ffd98a" style="animation-delay:0.00s"/><circle class="bulb" cx="25" cy="50" r="3" fill="#ff9cc0" style="animation-delay:-0.25s"/><circle class="bulb" cx="42" cy="44" r="3" fill="#bcd3f0" style="animation-delay:-0.50s"/><circle class="bulb" cx="59" cy="50" r="3" fill="#ffd98a" style="animation-delay:-0.75s"/><circle class="bulb" cx="76" cy="44" r="3" fill="#ff9cc0" style="animation-delay:-1.00s"/><circle class="bulb" cx="93" cy="50" r="3" fill="#bcd3f0" style="animation-delay:-1.25s"/><circle class="bulb" cx="110" cy="44" r="3" fill="#ffd98a" style="animation-delay:-1.50s"/><circle class="bulb" cx="127" cy="50" r="3" fill="#ff9cc0" style="animation-delay:-1.75s"/><circle class="bulb" cx="144" cy="44" r="3" fill="#bcd3f0" style="animation-delay:-2.00s"/><circle class="bulb" cx="161" cy="50" r="3" fill="#ffd98a" style="animation-delay:-2.25s"/><circle class="bulb" cx="178" cy="44" r="3" fill="#ff9cc0" style="animation-delay:-2.50s"/><circle class="bulb" cx="195" cy="50" r="3" fill="#bcd3f0" style="animation-delay:-2.75s"/><circle class="bulb" cx="212" cy="44" r="3" fill="#ffd98a" style="animation-delay:-3.00s"/><path d="M110 92 84 164M110 92l26 72M76 164h68" stroke="#a8325a" stroke-width="4" stroke-linecap="round"/><g class="fw"><circle cx="110" cy="92" r="52" fill="none" stroke="#e48aa2" stroke-width="4"/><circle cx="110" cy="92" r="40" fill="none" stroke="#f7c6d2" stroke-width="2"/><path d="M110 92l52.0 0.0" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l36.8 36.8" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l-0.0 52.0" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l-36.8 36.8" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l-52.0 -0.0" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l-36.8 -36.8" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l0.0 -52.0" stroke="#f29bb1" stroke-width="2"/><path d="M110 92l36.8 -36.8" stroke="#f29bb1" stroke-width="2"/><circle cx="162.0" cy="92.0" r="7.5" fill="#7da2d6" stroke="#fff" stroke-width="2"/><circle cx="146.8" cy="128.8" r="7.5" fill="#ffd98a" stroke="#fff" stroke-width="2"/><circle cx="110.0" cy="144.0" r="7.5" fill="#e48aa2" stroke="#fff" stroke-width="2"/><circle cx="73.2" cy="128.8" r="7.5" fill="#bcd3f0" stroke="#fff" stroke-width="2"/><circle cx="58.0" cy="92.0" r="7.5" fill="#7da2d6" stroke="#fff" stroke-width="2"/><circle cx="73.2" cy="55.2" r="7.5" fill="#ffd98a" stroke="#fff" stroke-width="2"/><circle cx="110.0" cy="40.0" r="7.5" fill="#e48aa2" stroke="#fff" stroke-width="2"/><circle cx="146.8" cy="55.2" r="7.5" fill="#bcd3f0" stroke="#fff" stroke-width="2"/><circle cx="110" cy="92" r="7" fill="#d9b25a" stroke="#fff" stroke-width="2"/></g><path d="M14 164v-34l20-22 20 22v34z" fill="#f7c6d2" stroke="#fff" stroke-width="3"/><path d="M14 130l20-22 20 22z" fill="#e48aa2" stroke="#fff" stroke-width="3"/><path d="M28 164v-16h12v16z" fill="#a8325a"/><path d="M166 164v-30l18-20 18 20v30z" fill="#bcd3f0" stroke="#fff" stroke-width="3"/><path d="M166 134l18-20 18 20z" fill="#7da2d6" stroke="#fff" stroke-width="3"/><path d="M178 164v-14h12v14z" fill="#2b4a7e"/><g class="mb"><path d="M60 70q-2 20 4 40" stroke="#c9a14a" fill="none"/><ellipse cx="60" cy="58" rx="10" ry="12" fill="#e48aa2" stroke="#fff" stroke-width="2"/></g><g class="mb" style="animation-delay:-1.2s"><path d="M160 66q3 20-3 40" stroke="#c9a14a" fill="none"/><ellipse cx="160" cy="54" rx="10" ry="12" fill="#7da2d6" stroke="#fff" stroke-width="2"/></g></svg></div><div class="txt"><b>${pg.h}</b>${pg.s?`<i>${pg.s}</i>`:''}</div><span class="bk-pn">${n}</span></div>`;
   return `<div class="pg ${pg.c||''}">${popsFor(n+1,n%2===0)}<div class="bk-ph"><img src="photos/${pg.p}.jpg" alt=""></div><div class="txt"><b>${pg.h}</b>${pg.s?`<i>${pg.s}</i>`:''}</div><span class="bk-pn">${n}</span></div>`;
  }
  function book(){
@@ -2467,19 +2514,33 @@ window.busyMoment=()=>cutPhase||(cur==='letterS'&&($('#fold').classList.contains
  const CH={hb:['chapter one','the birthday boy'],cake:['chapter two','a wish upon 21 candles'],choose:['chapter three','gifts from my heart']};
  const seen=new Set();let on=false;
  const box=document.createElement('div');box.id='chap';box.hidden=true;box.setAttribute('aria-live','polite');
- box.innerHTML='<div class="ch-bar t"></div><div class="ch-bar b"></div><div class="ch-stars">'+Array.from({length:14},(_,i)=>`<i style="left:${(i*41+7)%96}%;top:${(i*29+11)%88}%;animation-delay:${-(i%5)*.35}s"></i>`).join('')+'</div><div class="ch-in"><span class="ch-orn"></span><small id="chK"></small><b id="chT"></b><span class="ch-orn"></span></div>';
+ box.innerHTML='<div class="ch-rays"></div><div class="ch-bl"></div><div class="ch-stage"><div class="ch-ring"></div></div><div class="ch-glow"></div><div class="ch-sp"></div><div class="ch-bar t"></div><div class="ch-bar b"></div><div class="ch-stars">'+Array.from({length:14},(_,i)=>`<i style="left:${(i*41+7)%96}%;top:${(i*29+11)%88}%;animation-delay:${-(i%5)*.35}s"></i>`).join('')+'</div><div class="ch-in"><span class="ch-orn"></span><small id="chK"></small><b id="chT"></b><span class="ch-orn"></span></div>';
  document.body.appendChild(box);
+ const RING={hb:['p:13','p:03','p:11','p:06','p:04','p:09','p:12','p:08'],cake:['e:\u{1F382}','b:rg','e:\u{1F56F}\uFE0F','e:\u{1F9C1}','b:sv','e:\u2728','e:\u{1F370}','b:ho'],choose:['e:\u{1F381}','b:rg','e:\u{1F48C}','e:\u{1F490}','b:ho','e:\u{1F380}','e:\u{1F49D}','b:sv']};
+ RING.hb.forEach(t=>{const i=new Image();i.src=`photos/${t.slice(2)}.jpg`});
+ function dress(id){
+  const mob=innerWidth<700,R=mob?Math.min(innerWidth*.42,170):Math.min(innerWidth*.32,400),iw=mob?78:124,L=RING[id];
+  box.querySelector('.ch-ring').innerHTML=L.map((t,k)=>{const [ty,v]=[t[0],t.slice(2)];const st=`--a:${k*360/L.length}deg;--R:${R|0}px;--iw:${iw}px;--k:${k}`;
+   if(ty==='p')return `<div class="ch-it ph" style="${st}"><img src="photos/${v}.jpg" alt=""></div>`;
+   if(ty==='b')return `<div class="ch-it" style="${st}"><div class="db ${v}" style="--s:${iw*.8|0}px"><i class="gl"></i><b class="tw">\u2726</b></div></div>`;
+   return `<div class="ch-it em" style="${st}">${v}</div>`}).join('');
+  let bl='';for(let i=0;i<(mob?5:9);i++){const sz=(mob?34:52)+((i*17)%30),d=(4.6+(i%4)*.7).toFixed(1);bl+=`<div class="dbw" style="left:${(i*37+6)%94}%;--s:${sz}px;--dur:${d}s;animation-delay:${(-(i*.53)%3).toFixed(2)}s"><div class="dbs"><div class="db ${['rg','sv','ho'][i%3]}"><i class="gl"></i><b class="tw">\u2726</b></div></div></div>`}
+  box.querySelector('.ch-bl').innerHTML=bl;
+  const T=$('#chT');T.innerHTML=[...T.textContent].map((c,i)=>`<span style="--i:${i}">${c===' '?' ':c}</span>`).join('');
+  const sp=box.querySelector('.ch-sp');sp.innerHTML='';
+  setTimeout(()=>{let h='';const ch='\u2726\u2727\u2665\u2022';for(let i=0;i<26;i++){const a=Math.random()*6.283,r=80+Math.random()*(mob?150:280);h+=`<i style="--dx:${(Math.cos(a)*r)|0}px;--dy:${(Math.sin(a)*r*.7)|0}px;--s:${(10+Math.random()*14)|0}px;--c:${['#ffd98a','#fff','#ff9cc0','#ffe9b0'][i%4]};animation-delay:${(Math.random()*.25).toFixed(2)}s">${ch[i%4]}</i>`}sp.innerHTML=h},1500);
+ }
  const real=go;
  go=function(id,x,y){
   if(on)return;
   if(!CH[id]||seen.has(id)||reduce||id===cur)return real(id,x,y);
   seen.add(id);on=true;
-  $('#chK').textContent=CH[id][0];$('#chT').textContent=CH[id][1];
+  $('#chK').textContent=CH[id][0];$('#chT').textContent=CH[id][1];dress(id);
   box.hidden=false;box.classList.remove('out');void box.offsetWidth;box.classList.add('show');
   document.body.classList.add('chapter-on');
   const tryGo=()=>{if(busy){setTimeout(tryGo,120);return}real(id,x,y)};setTimeout(tryGo,650);
-  setTimeout(()=>{box.classList.add('out');document.body.classList.remove('chapter-on')},2900);
-  setTimeout(()=>{box.hidden=true;box.classList.remove('show','out');on=false},3700);
+  setTimeout(()=>{box.classList.add('out');document.body.classList.remove('chapter-on')},3700);
+  setTimeout(()=>{box.hidden=true;box.classList.remove('show','out');on=false;box.querySelector('.ch-ring').innerHTML='';box.querySelector('.ch-bl').innerHTML=''},4500);
  };
 }
 
